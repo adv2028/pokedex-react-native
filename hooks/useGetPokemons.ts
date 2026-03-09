@@ -2,7 +2,7 @@ import type { Pokemon } from '@/services/pokemons'
 import { getPokemons } from '@/services/pokemons'
 import { useEffect, useState } from 'react'
 
-function usePokemons() {
+function useGetPokemons() {
   const [pokemons, setPokemons] = useState<Pokemon[]>([])
 
   const fetchPokemons = async () => {
@@ -19,4 +19,4 @@ function usePokemons() {
   return { pokemons }
 }
 
-export default usePokemons
+export default useGetPokemons
