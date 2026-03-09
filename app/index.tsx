@@ -1,10 +1,10 @@
 import { colorsByType, defaultCardBackgroundColor } from '@/constants/colors'
-import usePokemons from '@/hooks/usePokemons'
+import useGetPokemons from '@/hooks/useGetPokemons'
 import { Link } from 'expo-router'
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native'
 
 export default function Index() {
-  const { pokemons } = usePokemons()
+  const { pokemons } = useGetPokemons()
 
   return (
     <ScrollView contentContainerStyle={{ padding: 20, gap: 10 }}>
