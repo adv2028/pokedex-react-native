@@ -8,6 +8,11 @@ interface PokemonTypes {
   }
 }
 
+type PokemonType = {
+  name: string
+  url: string
+}
+
 export interface Pokemon {
   name: string
   url: string
@@ -21,7 +26,9 @@ export interface PokemonResponse {
   results: Pokemon[]
 }
 
-export const getPokemonDetails = async (pokemon: Pokemon) => {
+export const getPokemonDetails = async (
+  pokemon: Pokemon,
+): Promise<Pokemon | undefined> => {
   try {
     const response = await fetch(pokemon.url)
     const details = await response.json()
@@ -32,6 +39,7 @@ export const getPokemonDetails = async (pokemon: Pokemon) => {
     }
   } catch (error) {
     console.error(`Error fetching details:`, error)
+    return undefined
   }
 }
 
@@ -54,5 +62,38 @@ export const getPokemons = async () => {
     )
   } catch (error) {
     console.error('Error fetching pokemons:', error)
+  }
+}
+
+export interface PokemonDetails {
+  name: string
+  height: number
+  weight: number
+  types: PokemonType[]
+  abilities: string[]
+}
+
+export const getPokemonDetailsByName = async (
+  name: string,
+): Promise<PokemonDetails | undefined> => {
+  try {
+    const response = await fetch(`${BASE_URL}/pokemon/${name.toLowerCase()}`)
+    const details = await response.json()
+
+    const abilities = details.abilities?.map(
+      (ability: any) => ability.ability.name,
+    )
+
+    const types = details.types?.map((type: any) => type.type)
+
+    return {
+      name: details.name,
+      height: details.height,
+      weight: details.weight,
+      types,
+      abilities,
+    }
+  } catch (error) {
+    console.log(error)
   }
 }
